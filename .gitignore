@@ -41,3 +41,10 @@ next-env.d.ts
 !.yarn/sdks
 !.yarn/versions
 .env
+
+# Local Python UI and execution artifacts
+.venv/
+__pycache__/
+*.pyc
+work/
+.superpowers/

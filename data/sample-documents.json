@@ -1,0 +1,8 @@
+[
+  {"documentId":"aurora-a-warranty","title":"星澜 A 产品说明（虚构样例）","section":"主机保修","text":"星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和私自拆机不在保修范围。"},
+  {"documentId":"aurora-a-accessories","title":"星澜 A 产品说明（虚构样例）","section":"配件保修","text":"星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同的保修期限。"},
+  {"documentId":"aurora-a-charge","title":"星澜 A 产品说明（虚构样例）","section":"充电与续航","text":"星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件下续航约 8 小时；实际续航会随音量和环境变化。"},
+  {"documentId":"aurora-b-warranty","title":"星澜 B 产品说明（虚构样例）","section":"主机与配件保修","text":"星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月。人为损坏和私自拆机不在保修范围。"},
+  {"documentId":"aurora-b-power","title":"星澜 B 产品说明（虚构样例）","section":"供电方式","text":"星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。"},
+  {"documentId":"support-process","title":"星澜售后流程（虚构样例）","section":"申请与材料","text":"申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后，人工客服会在 2 个工作日内联系申请人。以上均为虚构样例规则。"}
+]

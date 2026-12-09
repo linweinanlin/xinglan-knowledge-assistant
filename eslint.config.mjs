@@ -4,6 +4,9 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 export default defineConfig([
   ...nextVitals,
   globalIgnores([
+    ".venv/**",
+    "work/**",
+    ".superpowers/**",
     ".next/**",
     ".yarn/**",
     "out/**",
