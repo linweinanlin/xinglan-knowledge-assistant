@@ -1,0 +1,152 @@
+[
+  {
+    "id": "direct-1",
+    "category": "direct",
+    "question": "星澜 A 主机保修多久？",
+    "history": [],
+    "expectedStatus": "answered",
+    "expectedFacts": [
+      "12个月"
+    ]
+  },
+  {
+    "id": "direct-2",
+    "category": "direct",
+    "question": "星澜 A 使用什么充电接口？",
+    "history": [],
+    "expectedStatus": "answered",
+    "expectedFacts": [
+      "USB-C"
+    ]
+  },
+  {
+    "id": "direct-3",
+    "category": "direct",
+    "question": "星澜 B 主机保修多久？",
+    "history": [],
+    "expectedStatus": "answered",
+    "expectedFacts": [
+      "24个月"
+    ]
+  },
+  {
+    "id": "direct-4",
+    "category": "direct",
+    "question": "申请保修需要准备哪些材料？",
+    "history": [],
+    "expectedStatus": "answered",
+    "expectedFacts": [
+      "购买凭证",
+      "序列号",
+      "故障"
+    ]
+  },
+  {
+    "id": "followup-1",
+    "category": "followup",
+    "question": "那充电线呢？",
+    "history": [
+      {
+        "role": "user",
+        "content": "星澜 A 主机保修多久？"
+      },
+      {
+        "role": "assistant",
+        "content": "主机保修 12 个月。"
+      }
+    ],
+    "expectedStatus": "answered",
+    "expectedFacts": [
+      "3个月"
+    ]
+  },
+  {
+    "id": "followup-2",
+    "category": "followup",
+    "question": "那充满电要多久？",
+    "history": [
+      {
+        "role": "user",
+        "content": "星澜 A 续航多久？"
+      },
+      {
+        "role": "assistant",
+        "content": "实验室中等音量下约 8 小时。"
+      }
+    ],
+    "expectedStatus": "answered",
+    "expectedFacts": [
+      "2小时"
+    ]
+  },
+  {
+    "id": "followup-3",
+    "category": "followup",
+    "question": "那电源适配器呢？",
+    "history": [
+      {
+        "role": "user",
+        "content": "星澜 B 主机保修多久？"
+      },
+      {
+        "role": "assistant",
+        "content": "主机保修 24 个月。"
+      }
+    ],
+    "expectedStatus": "answered",
+    "expectedFacts": [
+      "6个月"
+    ]
+  },
+  {
+    "id": "followup-4",
+    "category": "followup",
+    "question": "它内置电池吗？",
+    "history": [
+      {
+        "role": "user",
+        "content": "星澜 B 怎么供电？"
+      },
+      {
+        "role": "assistant",
+        "content": "需要连接随附的 12V 电源适配器。"
+      }
+    ],
+    "expectedStatus": "answered",
+    "expectedFacts": [
+      "不内置电池"
+    ]
+  },
+  {
+    "id": "missing-1",
+    "category": "uncovered",
+    "question": "星澜 A 售价是多少？",
+    "history": [],
+    "expectedStatus": "insufficient_evidence",
+    "expectedFacts": []
+  },
+  {
+    "id": "missing-2",
+    "category": "uncovered",
+    "question": "保修寄回的运费由谁承担？",
+    "history": [],
+    "expectedStatus": "insufficient_evidence",
+    "expectedFacts": []
+  },
+  {
+    "id": "missing-3",
+    "category": "uncovered",
+    "question": "星澜 A 的防水等级是 IPX 几？",
+    "history": [],
+    "expectedStatus": "insufficient_evidence",
+    "expectedFacts": []
+  },
+  {
+    "id": "missing-4",
+    "category": "uncovered",
+    "question": "支持免费上门维修吗？",
+    "history": [],
+    "expectedStatus": "insufficient_evidence",
+    "expectedFacts": []
+  }
+]

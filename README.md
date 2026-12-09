@@ -1,3 +1,15 @@
+# 星澜产品知识库 · Evidence-grounded RAG
+
+基于本仓库上游模板的个人项目二次开发：DeepSeek 问答、本地 CPU 中文嵌入、结论级引用校验、Gradio 界面。
+
+- Windows 双击 `start-demo.cmd`；默认地址 `http://127.0.0.1:7860`。
+- [本地配置与启动](docs/SETUP.md)
+- [面试讲解、截图与简历表述](docs/INTERVIEW.md)
+- [验证记录](docs/VALIDATION.md) · [12 条实测结果](evaluation/latest-results.json)
+
+本地 `.env.local` 中填写密钥；默认无须 Supabase 或 GPU。资料均为虚构样例。
+以下保留上游说明；原始 Next.js 示例使用其原来的环境变量配置。
+
 # 🦜️🔗 LangChain + Next.js Starter Template
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/langchain-ai/langchain-nextjs-template)

@@ -29,6 +29,8 @@ using only the existing Next.js UI would not meet the approved Gradio requiremen
 - Three feature commits with the exact messages in the plan.
 
 ## Dependencies
-Node >=22, Python 3.11/3.12, a chat API with JSON output, a 1536-dimensional
-embedding API. Supabase pgvector is optional. Cloud calls incur provider usage. Without
-credentials, local tests and UI configuration states remain verifiable.
+Node >=22, Python 3.11/3.12 and a chat API with JSON output. After the user
+confirmed DeepSeek and no Supabase, default storage was adapted to local vectors
+with CPU BGE Chinese embeddings (512 dimensions). Supabase remains optional with
+a separate 1536-dimensional embedding API. Cloud chat calls incur provider usage.
+Without credentials, local tests and UI configuration states remain verifiable.

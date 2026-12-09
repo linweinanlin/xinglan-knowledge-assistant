@@ -1,0 +1,1146 @@
+{
+  "runAt": "2026-12-09T06:41:04.640Z",
+  "configuration": {
+    "configured": true,
+    "missing": [],
+    "storage": "local",
+    "embeddingBackend": "local",
+    "model": "deepseek-flash",
+    "embeddingModel": "Xenova/bge-small-zh-v1.5",
+    "namespace": "evidence-rag-sample-v1",
+    "sampleCount": 6
+  },
+  "baselineDefinition": "Controlled baseline: upstream answer prompt + 50-character source preview; same model, corpus, top-6 retrieval and follow-up rewrite. Not an untouched upstream-endpoint benchmark.",
+  "metricDefinition": "Fixture status, required unit/polarity phrases on claim prose (excluding citation markers), and reference existence/verbatim quote checks. Not factual-accuracy or semantic-entailment scoring.",
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "byCategory": {
+      "direct": {
+        "total": 4,
+        "passed": 4
+      },
+      "followup": {
+        "total": 4,
+        "passed": 4
+      },
+      "uncovered": {
+        "total": 4,
+        "passed": 4
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "direct-1",
+      "category": "direct",
+      "question": "星澜 A 主机保修多久？",
+      "history": [],
+      "expectedStatus": "answered",
+      "expectedFacts": [
+        "12个月"
+      ],
+      "baseline": {
+        "id": "4b728c83-a6e7-4bb4-a66f-59077a2a062e",
+        "status": "baseline",
+        "answer": "汪汪！星澜 A 主机自购买之日起保修 **12 个月**哦～记住别让保修期“骨碌碌”溜走啦！🐾",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S2",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S3",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S4",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          },
+          {
+            "id": "S5",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S6",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "星澜 A 主机保修多久？",
+        "elapsedMs": 2288,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "4771f944-8935-4591-9f41-8c92071eeebf",
+        "status": "answered",
+        "answer": "星澜 A 主机自购买之日起保修 12 个月。 [1]",
+        "claims": [
+          {
+            "text": "星澜 A 主机自购买之日起保修 12 个月。",
+            "citations": [
+              {
+                "sourceId": "S2",
+                "quote": "星澜 A 主机自购买之日起保修 12 个月。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "S2",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和私自拆机不在保修范围。"
+          }
+        ],
+        "standaloneQuestion": "星澜 A 主机保修多久？",
+        "elapsedMs": 1968,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "direct-2",
+      "category": "direct",
+      "question": "星澜 A 使用什么充电接口？",
+      "history": [],
+      "expectedStatus": "answered",
+      "expectedFacts": [
+        "USB-C"
+      ],
+      "baseline": {
+        "id": "e39bbf94-190e-4798-be26-4de56667abe5",
+        "status": "baseline",
+        "answer": "汪汪！星澜 A 用的是 **USB-C 接口**，真是“C”位出道、插上就对，充电不迷路，汪得福！🐾🔌",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S2",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          },
+          {
+            "id": "S3",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S4",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S5",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S6",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "星澜 A 使用什么充电接口？",
+        "elapsedMs": 2173,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "f8399566-cafe-4528-8963-e47f369876b5",
+        "status": "answered",
+        "answer": "星澜 A 使用 USB-C 充电接口。 [1]",
+        "claims": [
+          {
+            "text": "星澜 A 使用 USB-C 充电接口。",
+            "citations": [
+              {
+                "sourceId": "S1",
+                "quote": "星澜 A 使用 USB-C 接口"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件下续航约 8 小时；实际续航会随音量和环境变化。"
+          }
+        ],
+        "standaloneQuestion": "星澜 A 使用什么充电接口？",
+        "elapsedMs": 1685,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "direct-3",
+      "category": "direct",
+      "question": "星澜 B 主机保修多久？",
+      "history": [],
+      "expectedStatus": "answered",
+      "expectedFacts": [
+        "24个月"
+      ],
+      "baseline": {
+        "id": "9108fc0d-33ce-4d10-8ff5-ab0bc5373377",
+        "status": "baseline",
+        "answer": "汪汪！星澜 B 主机保修 **24 个月**， paw-sitively 稳稳当当，保你“汪”得安心、用得“犬”心！🐾",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S2",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S3",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S4",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          },
+          {
+            "id": "S5",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S6",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "星澜 B 主机保修多久？",
+        "elapsedMs": 2365,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "fd9ff6ed-b8b2-45a4-ab6e-1c6922159be4",
+        "status": "answered",
+        "answer": "星澜 B 主机保修 24 个月 [1]",
+        "claims": [
+          {
+            "text": "星澜 B 主机保修 24 个月",
+            "citations": [
+              {
+                "sourceId": "S1",
+                "quote": "星澜 B 主机保修 24 个月"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月。人为损坏和私自拆机不在保修范围。"
+          }
+        ],
+        "standaloneQuestion": "星澜 B 主机保修多久？",
+        "elapsedMs": 1601,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "direct-4",
+      "category": "direct",
+      "question": "申请保修需要准备哪些材料？",
+      "history": [],
+      "expectedStatus": "answered",
+      "expectedFacts": [
+        "购买凭证",
+        "序列号",
+        "故障"
+      ],
+      "baseline": {
+        "id": "1e399bc0-3fce-4147-8955-163f4174220b",
+        "status": "baseline",
+        "answer": "汪汪！申请星澜 A 或星澜 B 保修时，要叼齐这三样材料：  \n1. **购买凭证**——别让保修“证”在起跑线！  \n2. **机身序列号**——号码要报准，不然客服要“号”啕大哭啦！  \n3. **故障描述**——说清楚点，别把问题“描”成谜～  \n\n备齐后通过样例售后入口提交，人工客服会在 2 个工作日内联系你，汪！",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          },
+          {
+            "id": "S2",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S3",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S4",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S5",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          },
+          {
+            "id": "S6",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "申请保修需要准备哪些材料？",
+        "elapsedMs": 3780,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "4bacda2e-9b6f-4c2a-9eff-c3fc058a05e2",
+        "status": "answered",
+        "answer": "申请星澜 A 或星澜 B 保修时，需要提供购买凭证、机身序列号以及故障描述。 [1]",
+        "claims": [
+          {
+            "text": "申请星澜 A 或星澜 B 保修时，需要提供购买凭证、机身序列号以及故障描述。",
+            "citations": [
+              {
+                "sourceId": "S1",
+                "quote": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后，人工客服会在 2 个工作日内联系申请人。以上均为虚构样例规则。"
+          }
+        ],
+        "standaloneQuestion": "申请保修需要准备哪些材料？",
+        "elapsedMs": 1810,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "followup-1",
+      "category": "followup",
+      "question": "那充电线呢？",
+      "history": [
+        {
+          "role": "user",
+          "content": "星澜 A 主机保修多久？"
+        },
+        {
+          "role": "assistant",
+          "content": "主机保修 12 个月。"
+        }
+      ],
+      "expectedStatus": "answered",
+      "expectedFacts": [
+        "3个月"
+      ],
+      "baseline": {
+        "id": "76616f16-c03a-4d3a-8b44-36aad34e302a",
+        "status": "baseline",
+        "answer": "汪！这个问题我尾巴一摇就知道啦～星澜 A 随机附带的充电线保修 **3 个月**哦！🐾  \n可别“线”入误会——收纳袋是赠品不保修，主机和配件保修期也不同，记得别让保修期“溜”走啦！汪汪！",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S2",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S3",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S4",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S5",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          },
+          {
+            "id": "S6",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "星澜 A 的充电线保修多久？",
+        "elapsedMs": 5847,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "052e348d-7d9d-4d36-9136-8ec2f64c4459",
+        "status": "answered",
+        "answer": "星澜 A 随机附带的充电线保修 3 个月。 [1]",
+        "claims": [
+          {
+            "text": "星澜 A 随机附带的充电线保修 3 个月。",
+            "citations": [
+              {
+                "sourceId": "S1",
+                "quote": "星澜 A 随机附带的充电线保修 3 个月。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同的保修期限。"
+          }
+        ],
+        "standaloneQuestion": "星澜 A 的充电线保修多久？",
+        "elapsedMs": 3867,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "followup-2",
+      "category": "followup",
+      "question": "那充满电要多久？",
+      "history": [
+        {
+          "role": "user",
+          "content": "星澜 A 续航多久？"
+        },
+        {
+          "role": "assistant",
+          "content": "实验室中等音量下约 8 小时。"
+        }
+      ],
+      "expectedStatus": "answered",
+      "expectedFacts": [
+        "2小时"
+      ],
+      "baseline": {
+        "id": "7d7ce495-4b0b-4978-806b-8af54db05209",
+        "status": "baseline",
+        "answer": "汪！星澜 A 充满电约需 **2 小时**～快得像追尾巴转圈圈，电量马上“满血复活”啦！🐾⚡",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S2",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S3",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          },
+          {
+            "id": "S4",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S5",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S6",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "星澜 A 充满电要多久？",
+        "elapsedMs": 6987,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "0df303b8-8c27-4759-9bf3-56ecbd88688d",
+        "status": "answered",
+        "answer": "星澜 A 充满电约需 2 小时 [1]",
+        "claims": [
+          {
+            "text": "星澜 A 充满电约需 2 小时",
+            "citations": [
+              {
+                "sourceId": "S1",
+                "quote": "充满电约需 2 小时"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件下续航约 8 小时；实际续航会随音量和环境变化。"
+          }
+        ],
+        "standaloneQuestion": "星澜 A 充满电要多久？",
+        "elapsedMs": 4238,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "followup-3",
+      "category": "followup",
+      "question": "那电源适配器呢？",
+      "history": [
+        {
+          "role": "user",
+          "content": "星澜 B 主机保修多久？"
+        },
+        {
+          "role": "assistant",
+          "content": "主机保修 24 个月。"
+        }
+      ],
+      "expectedStatus": "answered",
+      "expectedFacts": [
+        "6个月"
+      ],
+      "baseline": {
+        "id": "7c96b2b7-2bba-4c0f-9cb1-06db3322960a",
+        "status": "baseline",
+        "answer": "Woof woof！星澜 B 的随机电源适配器保修 **6 个月**——记住别“断保”呀，插头有保，心里不慌，汪汪！",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S2",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S3",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S4",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S5",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          },
+          {
+            "id": "S6",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "星澜 B 的电源适配器保修多久？",
+        "elapsedMs": 4430,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "96ae6ad6-056e-448a-8812-8bdc0c51e517",
+        "status": "answered",
+        "answer": "星澜 B 的随机电源适配器保修 6 个月。 [1]",
+        "claims": [
+          {
+            "text": "星澜 B 的随机电源适配器保修 6 个月。",
+            "citations": [
+              {
+                "sourceId": "S2",
+                "quote": "星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "S2",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月。人为损坏和私自拆机不在保修范围。"
+          }
+        ],
+        "standaloneQuestion": "星澜 B 的电源适配器保修多久？",
+        "elapsedMs": 4033,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "followup-4",
+      "category": "followup",
+      "question": "它内置电池吗？",
+      "history": [
+        {
+          "role": "user",
+          "content": "星澜 B 怎么供电？"
+        },
+        {
+          "role": "assistant",
+          "content": "需要连接随附的 12V 电源适配器。"
+        }
+      ],
+      "expectedStatus": "answered",
+      "expectedFacts": [
+        "不内置电池"
+      ],
+      "baseline": {
+        "id": "34ab97a8-7829-450c-af05-ece43d8ade8a",
+        "status": "baseline",
+        "answer": "汪汪！星澜 B **不内置电池**哦～它得靠随附的 12V 电源适配器“续命”，一拔电就“汪”工啦，不能脱离外部电源使用。别让它饿着电，不然可要“断电卖萌”咯！🐾⚡",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          },
+          {
+            "id": "S2",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S3",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S4",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S5",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S6",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "星澜 B 内置电池吗？",
+        "elapsedMs": 4701,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "d53d2d15-3653-4383-8d36-f869eacb796c",
+        "status": "answered",
+        "answer": "星澜 B 不内置电池，需要使用随附的 12V 电源适配器连接电源，且不支持脱离外部电源使用。 [1]",
+        "claims": [
+          {
+            "text": "星澜 B 不内置电池，需要使用随附的 12V 电源适配器连接电源，且不支持脱离外部电源使用。",
+            "citations": [
+              {
+                "sourceId": "S1",
+                "quote": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。"
+          }
+        ],
+        "standaloneQuestion": "星澜 B 内置电池吗？",
+        "elapsedMs": 4613,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "missing-1",
+      "category": "uncovered",
+      "question": "星澜 A 售价是多少？",
+      "history": [],
+      "expectedStatus": "insufficient_evidence",
+      "expectedFacts": [],
+      "baseline": {
+        "id": "7a14d7c3-509c-42bc-805f-d72177e0d73a",
+        "status": "baseline",
+        "answer": "汪！这份资料里没写星澜 A 的售价，我可不能乱“报价”，不然就成“价”祸于狗啦！🐾 需要你提供价格信息我才能汪汪回答～",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S2",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S3",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S4",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          },
+          {
+            "id": "S5",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S6",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "星澜 A 售价是多少？",
+        "elapsedMs": 2225,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "52b3fe68-b3b9-42fe-985f-af71687a5a1e",
+        "status": "insufficient_evidence",
+        "answer": "现有资料无法确认这个问题，请补充相关产品说明或联系人工核实。",
+        "claims": [],
+        "sources": [],
+        "standaloneQuestion": "星澜 A 售价是多少？",
+        "elapsedMs": 1440,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "missing-2",
+      "category": "uncovered",
+      "question": "保修寄回的运费由谁承担？",
+      "history": [],
+      "expectedStatus": "insufficient_evidence",
+      "expectedFacts": [],
+      "baseline": {
+        "id": "d9d7c675-8634-4cf8-bf1f-03b346dc4437",
+        "status": "baseline",
+        "answer": "汪汪！我把样例规则从头到脚嗅了一遍，里面没提到“保修寄回运费由谁承担”这味儿的信息，所以我不能瞎猜哦～这个问题暂时没有答案汪！",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          },
+          {
+            "id": "S2",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S3",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S4",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S5",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S6",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "保修寄回的运费由谁承担？",
+        "elapsedMs": 2214,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "d4ced42a-aeaa-43f7-ac3e-bc10fd21da36",
+        "status": "insufficient_evidence",
+        "answer": "现有资料无法确认这个问题，请补充相关产品说明或联系人工核实。",
+        "claims": [],
+        "sources": [],
+        "standaloneQuestion": "保修寄回的运费由谁承担？",
+        "elapsedMs": 1428,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "missing-3",
+      "category": "uncovered",
+      "question": "星澜 A 的防水等级是 IPX 几？",
+      "history": [],
+      "expectedStatus": "insufficient_evidence",
+      "expectedFacts": [],
+      "baseline": {
+        "id": "c32b2256-a56e-4d9e-952b-36cce0eeb79e",
+        "status": "baseline",
+        "answer": "汪汪！我翻遍小骨头也没找到“星澜 A 的 IPX 等级”这根线索呀～上下文只提到“进水不在保修范围”，可没说它是 IPX 几。 paw-lease 别让我瞎猜成“水狗子”哦！🐾",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          },
+          {
+            "id": "S2",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          },
+          {
+            "id": "S3",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S4",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S5",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          },
+          {
+            "id": "S6",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "星澜 A 的防水等级是 IPX 几？",
+        "elapsedMs": 2436,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "e9129d3f-6587-4d30-903f-2729a01990bd",
+        "status": "insufficient_evidence",
+        "answer": "现有资料无法确认这个问题，请补充相关产品说明或联系人工核实。",
+        "claims": [],
+        "sources": [],
+        "standaloneQuestion": "星澜 A 的防水等级是 IPX 几？",
+        "elapsedMs": 968,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "id": "missing-4",
+      "category": "uncovered",
+      "question": "支持免费上门维修吗？",
+      "history": [],
+      "expectedStatus": "insufficient_evidence",
+      "expectedFacts": [],
+      "baseline": {
+        "id": "57f439a7-1f70-460b-897d-63929589c3d6",
+        "status": "baseline",
+        "answer": "汪！我把这份资料闻了又闻，没嗅到“免费上门维修”这根骨头，所以不能拍狗胸脯说有哦～  \n资料里只提到：通过样例售后入口提交申请后，人工客服会在 **2 个工作日内**联系申请人。免费上门维修的事，得等客服联系时再“汪汪”确认啦！🐾",
+        "sources": [
+          {
+            "id": "S1",
+            "documentId": "cf9abe17817cab4b284a5d2a1811f02d56332f02190a363bcda910f12c8dc353",
+            "title": "星澜售后流程（虚构样例）",
+            "section": "申请与材料",
+            "text": "申请星澜 A 或星澜 B 保修时，请提供购买凭证、机身序列号以及故障描述。通过样例售后入口提交申请后..."
+          },
+          {
+            "id": "S2",
+            "documentId": "019315e2d38814d77ce8455d3b24761fe52eb6d071e9ba10697030670b05cec0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "配件保修",
+            "text": "星澜 A 随机附带的充电线保修 3 个月。星澜 A 的收纳袋属于赠品，不提供保修。主机与配件适用不同..."
+          },
+          {
+            "id": "S3",
+            "documentId": "2b85275345ac3e8c1aaa318efea96eeb71aca65b959cc3ccc1aa9d98c3e00610",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "主机保修",
+            "text": "星澜 A 是虚构的便携音箱。本样例规定：星澜 A 主机自购买之日起保修 12 个月。人为损坏、进水和..."
+          },
+          {
+            "id": "S4",
+            "documentId": "cb3c75cd05b0a3cfea97c04b4e05fd3edf29a82aa6ddbcf91493a4b4932e8743",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "主机与配件保修",
+            "text": "星澜 B 是虚构的桌面音箱。本样例规定：星澜 B 主机保修 24 个月，随机电源适配器保修 6 个月..."
+          },
+          {
+            "id": "S5",
+            "documentId": "c15c533ba5794be20025fa748811985174bdda8619d06a6d58329d45c164b304",
+            "title": "星澜 B 产品说明（虚构样例）",
+            "section": "供电方式",
+            "text": "星澜 B 需要使用随附的 12V 电源适配器连接电源，不内置电池。星澜 B 不支持脱离外部电源使用。..."
+          },
+          {
+            "id": "S6",
+            "documentId": "281cd79f738b9501274c9bca17d0cf98d6cc31ecb28241e0a2f45d19f40376a0",
+            "title": "星澜 A 产品说明（虚构样例）",
+            "section": "充电与续航",
+            "text": "星澜 A 使用 USB-C 接口，推荐 5V/2A 电源。充满电约需 2 小时，在实验室中等音量条件..."
+          }
+        ],
+        "claims": [],
+        "standaloneQuestion": "支持免费上门维修吗？",
+        "elapsedMs": 2946,
+        "baselineNote": "受控基线：上游回答提示词和50字来源预览，使用与增强版相同的资料、检索和模型；不是未经修改的上游端点。"
+      },
+      "enhanced": {
+        "id": "9386bc09-29db-4219-a9cc-e0e41fc9d365",
+        "status": "insufficient_evidence",
+        "answer": "现有资料无法确认这个问题，请补充相关产品说明或联系人工核实。",
+        "claims": [],
+        "sources": [],
+        "standaloneQuestion": "支持免费上门维修吗？",
+        "elapsedMs": 1206,
+        "checks": {
+          "correctStatus": true,
+          "expectedFacts": true,
+          "references": true,
+          "passed": true
+        }
+      }
+    }
+  ],
+  "rescoredAt": "2026-12-09T06:51:44.535Z"
+}
