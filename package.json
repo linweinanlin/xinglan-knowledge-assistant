@@ -19,7 +19,7 @@
     "@ai-sdk/react": "^4.0.109",
     "@ai-sdk/rsc": "^3.0.92",
     "@huggingface/transformers": "3.8.1",
-    "@langchain/classic": "^1.0.61",
+    "@langchain/classic": "^1.0.63",
     "@langchain/core": "^1.2.14",
     "@langchain/langgraph": "^1.4.10",
     "@langchain/langgraph-sdk": "^1.16.0",
